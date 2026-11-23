@@ -1,0 +1,271 @@
+{
+  "_comment": "All pin numbers are ASSUMED, NOT hardware-verified and NOT user-approved; verify before powering real hardware. Null = not configured.",
+  "board": {
+    "backend": "auto",
+    "force": null,
+    "name_override": null
+  },
+  "camera": {
+    "device": "/dev/video0",
+    "backend": "auto",
+    "width": 1280,
+    "height": 720,
+    "fps": 15,
+    "warmup_frames": 3,
+    "rotation_deg": 0
+  },
+  "gpio": {
+    "numbering": "bcm",
+    "button_pin": 17,
+    "button_active_low": true,
+    "button_debounce_ms": 60,
+    "button_long_press_ms": 900,
+    "button_multi_click_window_ms": 450,
+    "vibration_pin": 27,
+    "vibration_enabled": false,
+    "radxa_chip": null,
+    "radxa_button_line": null,
+    "radxa_vibration_line": null
+  },
+  "i2c": {
+    "bus": 1,
+    "tof_address": "0x29",
+    "tof_enabled": true
+  },
+  "audio": {
+    "play_command": "aplay",
+    "device": null,
+    "_volume_note": "Set volume_control to your exact ALSA control name and volume_percent 0-100 to apply it at startup; null control = use system default.",
+    "volume_control": null,
+    "volume_command": "amixer",
+    "volume_percent": null,
+    "beep_frequency_hz": 1800,
+    "beep_duration_ms": 70
+  },
+  "inference": {
+    "backend": "auto",
+    "rknn_model": "/opt/eduvision/models/yolo11n.rknn",
+    "ncnn_param": "/opt/eduvision/models/yolo11n.ncnn.param",
+    "ncnn_bin": "/opt/eduvision/models/yolo11n.ncnn.bin",
+    "ncnn_input": "input",
+    "ncnn_outputs": [],
+    "onnx_model": "/opt/eduvision/models/yolo11n.onnx",
+    "_class_names_note": "null = COCO order used by the model zoo; set an explicit list matching your exported model's class order if different.",
+    "class_names": null,
+    "imgsz": 640,
+    "conf": 0.35,
+    "iou": 0.5,
+    "max_det": 20,
+    "lazy_load": true
+  },
+  "ocr": {
+    "tesseract": "tesseract",
+    "languages": ["eng"],
+    "auto_languages": true,
+    "psm": 11,
+    "min_confidence": 40,
+    "max_text_chars": 1200,
+    "max_auto_languages": 5
+  },
+  "language": {
+    "detector": "auto",
+    "answer_mode": "auto",
+    "output_language": "en",
+    "tts_tiers": ["piper", "mms", "espeak"],
+    "piper": {
+      "module": "piper",
+      "voice": null,
+      "voices": {},
+      "data_dir": "/opt/eduvision/models/piper"
+    },
+    "mms": {
+      "model": "facebook/mms-tts-eng",
+      "models": {},
+      "language": "eng",
+      "local_files_only": true
+    },
+    "espeak": {
+      "voice": "en",
+      "voices": {},
+      "command": "espeak-ng"
+    },
+    "argos": {
+      "enabled": true,
+      "install_packages_at_runtime": false
+    }
+  },
+  "describe": {
+    "enabled": true,
+    "endpoint": "",
+    "api_key_env": "EDUVISION_DESCRIBE_API_KEY",
+    "allowed_api_key_env": ["EDUVISION_DESCRIBE_API_KEY"],
+    "allow_insecure_http": false,
+    "allow_private_endpoints": false,
+    "timeout_s": 8,
+    "offline_message": "Internet description is unavailable. I can still name objects and read text."
+  },
+  "safety": {
+    "tof": {
+      "enabled": true,
+      "warning_distance_cm": 150,
+      "critical_distance_cm": 70,
+      "beep_period_ms_far": 1200,
+      "beep_period_ms_near": 180,
+      "watchdog_timeout_s": 3.0,
+      "simulate": false
+    },
+    "thermal": {
+      "warning_c": 75,
+      "throttle_c": 82,
+      "hysteresis_c": 5,
+      "check_s": 10,
+      "enabled": true
+    },
+    "battery": {
+      "capacity_mah": 5000,
+      "nominal_voltage_v": 3.7,
+      "assumed_current_ma": 450,
+      "low_percent": 20,
+      "critical_percent": 10,
+      "estimate_enabled": true,
+      "readout_available": false,
+      "readout_kind": null,
+      "readout_path": null
+    }
+  },
+  "power": {
+    "idle_sleep_s": 60,
+    "throttle_fps": 5,
+    "lazy_model_loading": true
+  },
+  "sos": {
+    "_note": "DISABLED BY DEFAULT. No phone number, API key, provider URL or GPS pin is invented. See docs/SOS.md. Trigger = 4 quick presses of the mode button; 5+ presses still map to 3-press language mode.",
+    "enabled": false,
+    "confirm_s": 5,
+    "max_retries": 1,
+    "max_recipients": 5,
+    "allow_short_emergency_number": false,
+    "retry_delay_s": 2,
+    "sms_mode": "auto",
+    "call_mode": "manual",
+    "sms_kinds": ["hospital"],
+    "call_kinds": ["family", "emergency"],
+    "message_template": "Emergency SOS from Eduvision Glass. Location: {location}. The user needs help.",
+    "emergency_number": "",
+    "contacts": [],
+    "hospitals": {
+      "mode": "saved_list",
+      "max_nearest": 1,
+      "endpoint": "",
+      "allow_insecure_http": false,
+      "allow_private_endpoints": false,
+      "method": "GET",
+      "headers": {},
+      "body_template": "",
+      "timeout_s": 5,
+      "response_paths": {
+        "items": "results",
+        "name": "name",
+        "phone": "phone",
+        "latitude": "latitude",
+        "longitude": "longitude"
+      }
+    },
+    "location": {
+      "endpoint": "",
+      "allow_insecure_http": false,
+      "allow_private_endpoints": false,
+      "method": "GET",
+      "headers": {},
+      "body_template": "",
+      "timeout_s": 5,
+      "response_paths": {
+        "latitude": "latitude",
+        "longitude": "longitude",
+        "accuracy_m": "accuracy"
+      }
+    },
+    "transport": {
+      "_note": "Legacy generic call gateway. Used only when sos.call.provider is empty.",
+      "endpoint": "",
+      "allow_insecure_http": false,
+      "allow_private_endpoints": false,
+      "method": "POST",
+      "headers": {},
+      "body_template": "{\"phone\":\"$phone\",\"message\":\"$message\"}",
+      "timeout_s": 8
+    },
+    "call": {
+      "_note": "VOICE calls. Default log-only. Twilio values are public API shapes; no SID/token/number is stored here. Credentials come only from allowlisted environment variables.",
+      "provider": "log-only",
+      "endpoint_base": "https://api.twilio.com/2010-04-01",
+      "account_sid_env": "EDUVISION_TWILIO_ACCOUNT_SID",
+      "auth_token_env": "EDUVISION_TWILIO_AUTH_TOKEN",
+      "allowed_credential_env": ["EDUVISION_TWILIO_ACCOUNT_SID", "EDUVISION_TWILIO_AUTH_TOKEN"],
+      "from_number": "",
+      "allow_short_number": false,
+      "voice_url": "",
+      "twiml_template": "",
+      "timeout_s": 8,
+      "allow_insecure_http": false,
+      "allow_private_endpoints": false,
+      "endpoint": "",
+      "method": "POST",
+      "headers": {},
+      "body_template": ""
+    },
+    "sms": {
+      "_note": "AUTOMATIC location SMS. Default log-only. Hospitals receive SMS after the countdown; calls to family need a second deliberate confirmation.",
+      "provider": "log-only",
+      "endpoint_base": "https://api.twilio.com/2010-04-01",
+      "account_sid_env": "EDUVISION_TWILIO_ACCOUNT_SID",
+      "auth_token_env": "EDUVISION_TWILIO_AUTH_TOKEN",
+      "allowed_credential_env": ["EDUVISION_TWILIO_ACCOUNT_SID", "EDUVISION_TWILIO_AUTH_TOKEN"],
+      "from_number": "",
+      "allow_short_number": false,
+      "timeout_s": 8,
+      "allow_insecure_http": false,
+      "allow_private_endpoints": false
+    }
+  },
+  "navigation": {
+    "_note": "WAYPOINT guidance only: absolute bearing + distance. No street routing, no turn-by-turn, no GPS pin assumed. Uses the configured location provider (sos.location), which is unknown by default.",
+    "enabled": false,
+    "arrival_radius_m": 20,
+    "waypoints_file": null,
+    "announce_every_m": 50
+  },
+  "memory": {
+    "_note": "OFF by default. Local SQLite only; no cloud upload. Opt in per event kind. RAG answers are grounded in stored text; an LLM endpoint is optional and must be supplied by you.",
+    "enabled": false,
+    "db_path": null,
+    "record_objects": false,
+    "record_text": false,
+    "record_sos": false,
+    "record_navigation": false,
+    "retain_days": 90,
+    "top_k": 5,
+    "llm": {
+      "endpoint": "",
+      "allow_insecure_http": false,
+      "allow_private_endpoints": false,
+      "method": "POST",
+      "headers": {},
+      "body_template": "{\"question\":\"$question\",\"context\":\"$context\"}",
+      "response_paths": {"answer": "answer"},
+      "timeout_s": 10
+    }
+  },
+  "logging": {
+    "level": "INFO",
+    "dir": "/var/log/eduvision",
+    "file": "eduvision.log",
+    "max_bytes": 1048576,
+    "backup_count": 5
+  },
+  "paths": {
+    "data_dir": "/var/lib/eduvision",
+    "calibration_dir": "models/calibration",
+    "ocr_test_dir": "data/ocr_tests"
+  }
+}
