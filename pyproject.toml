@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "edu-vision-glass"
+version = "1.0.0-dev"
+description = "Wearable camera assistant for Raspberry Pi 5 / Radxa Zero 3W"
+requires-python = ">=3.9"
+# numpy is imported by the detector/postprocessor on every object-mode run.
+dependencies = ["numpy"]
+
+[project.optional-dependencies]
+pi5 = ["picamera2", "gpiozero", "opencv-python"]
+ocr = ["pytesseract"]
+language = ["argostranslate", "lingua-language-detector"]
+onnx = ["ultralytics", "onnxruntime"]
+pc = ["pytest", "numpy", "opencv-python"]
+
+[project.scripts]
+eduvision = "edu_vision.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+edu_vision = ["default.json"]
