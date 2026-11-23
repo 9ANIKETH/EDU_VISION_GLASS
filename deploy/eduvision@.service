@@ -1,0 +1,30 @@
+[Unit]
+Description=Eduvision Glass wearable assistant (instance %i)
+After=network-online.target sound.target
+Wants=network-online.target
+AssertPathExists=/opt/eduvision
+StartLimitIntervalSec=300
+StartLimitBurst=5
+
+[Service]
+Type=simple
+User=%i
+Group=%i
+WorkingDirectory=/opt/eduvision
+Environment=PYTHONPATH=/opt/eduvision/src
+Environment=EDUVISION_CONFIG=/etc/eduvision/config.json
+Environment=PYTHONUNBUFFERED=1
+# Optional secret files. The leading '-' makes missing files non-fatal.
+# Keep either file mode 0600; install_service.sh enforces this.
+EnvironmentFile=-/opt/eduvision/.env
+EnvironmentFile=-/etc/eduvision/env
+ExecStart=/opt/eduvision/.venv/bin/eduvision serve
+Restart=on-failure
+RestartSec=5
+RestartPreventExitStatus=137
+# Leave room for the guarded shutdown path (sensors, TTS, SQLite close).
+TimeoutStopSec=60
+# Journald handles rotation; avoid unbounded append: files.
+
+[Install]
+WantedBy=multi-user.target
