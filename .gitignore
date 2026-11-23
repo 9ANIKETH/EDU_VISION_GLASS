@@ -21,3 +21,27 @@ rad.json
 *.flf
 #Test results file
 TestResults.xml
+
+### Python / Eduvision Glass ###
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+venv/
+.pytest_cache/
+
+# Project outputs
+bench*.csv
+ocr_report.csv
+data/tts_samples/
+*.log
+
+# Local config with real pins/keys
+config/local.json
+
+# Local environment files (may contain secrets)
+.env
+.env.*
+!.env.example
