@@ -1,0 +1,24 @@
+{
+  "_note": "Example overrides ONLY. Pin numbers below are ASSUMED defaults, not confirmed hardware facts. Verify before powering real hardware.",
+  "gpio": {
+    "button_pin": 17,
+    "button_active_low": true,
+    "vibration_pin": 27,
+    "vibration_enabled": false,
+    "radxa_chip": null,
+    "radxa_button_line": null
+  },
+  "i2c": {
+    "bus": 1,
+    "tof_address": "0x29"
+  },
+  "camera": {
+    "device": "/dev/video0"
+  },
+  "language": {
+    "output_language": "en",
+    "tts_tiers": ["piper", "mms", "espeak"]
+  },
+  "_battery_note": "readout_available=false is intentional. No fuel gauge is connected. Do not set readout_kind=percent until you have verified your module's output format.",
+  "_power_button_note": "No config key is needed: the Pi 5 J2 header is handled by firmware. The J2 button is SEPARATE from gpio.button_pin. See docs/POWER_BUTTON.md."
+}
