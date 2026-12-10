@@ -5,9 +5,35 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "edu-vision-glass"
 version = "1.0.0-dev"
-description = "Wearable camera assistant for Raspberry Pi 5 / Radxa Zero 3W"
+description = "Prototype wearable accessibility assistant for blind and low-vision users"
+readme = "README.md"
 requires-python = ">=3.9"
-# numpy is imported by the detector/postprocessor on every object-mode run.
+authors = [{ name = "ANIKETH DEY" }]
+license = { text = "BSD-2-Clause" }
+keywords = [
+    "accessibility",
+    "assistive-technology",
+    "blindness",
+    "computer-vision",
+    "raspberry-pi",
+    "radxa",
+    "wearable",
+    "object-detection",
+    "ocr",
+    "text-to-speech",
+]
+classifiers = [
+    "Development Status :: 2 - Pre-Alpha",
+    "Environment :: Console",
+    "Intended Audience :: End Users/Desktop",
+    "License :: OSI Approved :: BSD License",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Topic :: Accessibility",
+    "Topic :: Scientific/Engineering :: Image Recognition",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+]
 dependencies = ["numpy"]
 
 [project.optional-dependencies]
@@ -19,6 +45,11 @@ pc = ["pytest", "numpy", "opencv-python"]
 
 [project.scripts]
 eduvision = "edu_vision.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/9ANIKETH/EDU_VISION_GLASS"
+Repository = "https://github.com/9ANIKETH/EDU_VISION_GLASS"
+Issues = "https://github.com/9ANIKETH/EDU_VISION_GLASS/issues"
 
 [tool.setuptools.packages.find]
 where = ["src"]
