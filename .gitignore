@@ -45,3 +45,7 @@ config/local.json
 .env
 .env.*
 !.env.example
+
+# Raw local source videos (hard-ware-explain.MOV is >100 MB GitHub limit);
+# compact cut MP4 clips and GIFs live under docs/assets/clips/ and docs/assets/gifs/.
+video/
